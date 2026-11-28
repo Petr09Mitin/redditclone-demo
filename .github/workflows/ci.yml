@@ -52,7 +52,4 @@ jobs:
           
           ssh $SSH_USER@$SSH_HOST
           
-          cd /redditclone-demo
-          
-          nohup ./redditclone 2>1 &
-          
+          nohup /redditclone-demo/redditclone 2>1 &
