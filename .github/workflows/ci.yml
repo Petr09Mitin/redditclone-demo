@@ -52,7 +52,7 @@ jobs:
           
           ssh $SSH_USER@$SSH_HOST
           
-          cd "$DEPLOY_PATH"
+          cd /redditclone-demo
           
           nohup ./redditclone 2>1 &
           
