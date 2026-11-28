@@ -49,7 +49,8 @@ jobs:
 
           scp -Br -o StrictHostKeyChecking=accept-new \
             redditclone static "$SSH_USER@$SSH_HOST:${DEPLOY_PATH:?Set the DEPLOY_PATH secret}/"
-          
-          ssh $SSH_USER@$SSH_HOST
-          
-          nohup /redditclone-demo/redditclone 2>1 &
+
+          {
+            printf 'cd -- %q\n' "$DEPLOY_PATH"
+            printf '%s\n' 'nohup ./redditclone >redditclone.log 2>&1 </dev/null &'
+          } | ssh -T -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" 'bash -se'
